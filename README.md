@@ -1,42 +1,71 @@
-# scienceplots-skill
+# scienceplots-skill-pack
 
-Standalone and cross-agent Skill repository for SciencePlots.
+SciencePlots skill source for the open agent skills ecosystem.
 
-## Contents
+This repository is intended to be installed with the official `npx skills` CLI (same flow as `vercel-labs/skills`).
 
-- Canonical source: `skills/scienceplots/`
-- Codex-compatible path: `.github/skills/scienceplots/`
-- Agent/Codex-compatible path: `.agents/skills/scienceplots/`
-- Claude-compatible path: `.claude/skills/scienceplots/`
-- Install metadata for future tooling: `skillset.json`
-
-## Usage
-
-This repository is designed for reusable skill distribution and iteration across different agent ecosystems.
-
-## Compatibility Goals
-
-- Codex and VS Code ecosystems can load skills from `.github/skills/<name>/`.
-- Claude ecosystems can load skills from `.claude/skills/<name>/`.
-- Agent toolchains that prefer `.agents/skills/<name>/` are supported.
-
-The canonical source lives in `skills/scienceplots/`. Compatibility copies are synchronized from canonical.
-
-## Keep All Skill Paths In Sync
+## Install a Skill
 
 ```bash
-npm run sync:skills
+npx skills add mocusez/scienceplots-skill-pack
 ```
 
-This updates:
+### Source Formats
 
+```bash
+# GitHub shorthand
+npx skills add mocusez/scienceplots-skill-pack
+
+# Full GitHub URL
+npx skills add https://github.com/mocusez/scienceplots-skill-pack
+
+# Local path
+npx skills add ./scienceplots-skill-repo
+```
+
+### Examples
+
+```bash
+# List available skills in this repo
+npx skills add mocusez/scienceplots-skill-pack --list
+
+# Install only the scienceplots skill
+npx skills add mocusez/scienceplots-skill-pack --skill scienceplots
+
+# Install to specific agents
+npx skills add mocusez/scienceplots-skill-pack --skill scienceplots -a codex -a claude-code
+
+# Non-interactive installation
+npx skills add mocusez/scienceplots-skill-pack --skill scienceplots -a codex -y
+```
+
+## Available Skill
+
+- `scienceplots`: Publication-ready matplotlib figures with SciencePlots, including IEEE/Nature style composition, LaTeX/no-latex handling, and PDF/EPS export workflows.
+
+## Repository Layout
+
+- Canonical source: `skills/scienceplots/`
+- Compatibility mirrors:
 - `.github/skills/scienceplots/`
 - `.agents/skills/scienceplots/`
 - `.claude/skills/scienceplots/`
 
-## UV Quick Start
+Canonical is the source of truth. Mirrors are synchronized for cross-agent compatibility.
 
-For uv-based projects, use the following flow end-to-end:
+## Maintainer Workflow
+
+```bash
+# Sync canonical -> mirrors
+npm run sync:skills
+
+# Validate recipe syntax (uv)
+npm run check:skill
+```
+
+## UV Validation Notes
+
+Inside a uv project using this skill's plotting recipe:
 
 ```bash
 uv add SciencePlots
@@ -44,36 +73,6 @@ uv run main.py
 ls -l ieee_style_plot.pdf ieee_style_plot.eps
 ```
 
-To validate the bundled canonical recipe in this repository:
+## License
 
-```bash
-uv run python -m py_compile skills/scienceplots/assets/ieee_recipe.py
-```
-
-## npx Installation Readiness
-
-The repository includes `package.json` and `skillset.json` so future `npx`-based installers can consume a canonical path and install to target ecosystems.
-
-Current convention in this repo:
-
-- Canonical skill path: `skills/scienceplots`
-- Install target candidates: `.github/skills/scienceplots`, `.agents/skills/scienceplots`, `.claude/skills/scienceplots`
-
-## Local Validation
-
-```bash
-npm run check:skill
-```
-
-## Suggested Next Steps
-
-1. Edit `skills/scienceplots/` first (canonical).
-2. Run `npm run sync:skills`.
-3. Commit and push to GitHub.
-
-```bash
-git remote add origin <your-github-repo-url>
-git add .
-git commit -m "feat: add cross-agent scienceplots skill pack"
-git push -u origin main
-```
+MIT
