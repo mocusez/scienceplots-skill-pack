@@ -1,0 +1,17 @@
+{
+  "$schema": "https://example.com/skills.schema.json",
+  "version": 1,
+  "skills": [
+    {
+      "name": "scienceplots",
+      "canonicalPath": "skills/scienceplots",
+      "entry": "SKILL.md",
+      "compatibilityTargets": [
+        ".github/skills/scienceplots",
+        ".agents/skills/scienceplots",
+        ".claude/skills/scienceplots"
+      ],
+      "installHint": "Use npx-capable installers to copy canonicalPath to the target ecosystem path."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "scienceplots-skill-pack",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Cross-agent SciencePlots skill pack for Codex and Claude ecosystems.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "skills",
+    ".github/skills",
+    ".agents/skills",
+    ".claude/skills",
+    "scripts/sync-skills.sh",
+    "skillset.json",
+    "README.md"
+  ],
+  "scripts": {
+    "sync:skills": "bash scripts/sync-skills.sh",
+    "check:skill": "uv run python -m py_compile skills/scienceplots/assets/ieee_recipe.py"
+  }
+}
